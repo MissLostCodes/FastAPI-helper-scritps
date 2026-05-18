@@ -10,12 +10,11 @@ class Settings :
     REDIS_URL = "redis://localhost:6380"
 
 class UserIdentifier:
-    @staticmethod # what is thosi decorator why is it used what can it do
+    @staticmethod
     def get_user_id(request: Request) -> str :
-        user_id=request.headers.get('X-User-ID') # how do you know e the feild name
-
+        user_id=request.headers.get('X-User-ID')
         if not user_id :
-            raise HTTPException(status_code=401,  # why 401 not 404
+            raise HTTPException(status_code=401,
                                 detail="Missing X-User-ID header")
 
         return user_id
@@ -38,9 +37,9 @@ class ApplicationFactory:
                                   _rate_limit_exceeded_handler)
         app.add_middleware(SlowAPIMiddleware)
 
-        @app.get("/") # what is this
-        @limiter.limit("5/minute") # what is this
-        async def home (request: Request, user_id: str = Header(... , alias="X-User-ID") ): # whats this request and (...)
+        @app.get("/")
+        @limiter.limit("5/minute")
+        async def home (request: Request, user_id: str = Header(... , alias="X-User-ID") ):
             """5 req/minute limited """
 
             return {
@@ -48,7 +47,7 @@ class ApplicationFactory:
                 "user": user_id,
             }
 
-        @app.get("/heavy") # whats this heavy and why get it
+        @app.get("/heavy")
         @limiter.limit("2/minute")
         async def heavy(request: Request, user_id: str = Header(... , alias="X-User-ID")):
 
@@ -66,7 +65,7 @@ class ApplicationFactory:
                 "user": user_id,
             }
 
-        return app #why methods atre defined inside app
+        return app
 
 
-app=ApplicationFactory.create_app() #how does this actually work
+app=ApplicationFactory.create_app()
